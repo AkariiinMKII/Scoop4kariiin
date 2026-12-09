@@ -18,7 +18,8 @@
     ],
     "installer": {
         "script": [
-            "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
+            "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app_stable.7z\" -DestinationPath \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\unins*\" -Force -Recurse",
             "Write-Host \"\"",
             "Import-Module -Name Scoop4kariiinUtils -ErrorAction Stop",
             "Mount-ExternalRuntimeData -Source \"$persist_dir\\baidunetdisk\" -AppData",
